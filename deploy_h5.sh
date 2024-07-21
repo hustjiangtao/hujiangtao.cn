@@ -38,7 +38,8 @@ cd docs/.vuepress/dist
 # 发布到upyun cloud storage
 find . -name '*.DS_Store' | xargs rm
 echo "---清理DS_Store完毕---"
-~/x-tools/upx switch f-www-hujiangtao-cn
+# ~/x-tools/upx switch f-www-hujiangtao-cn
+~/x-tools/upx switch www-idev-fun
 ~/x-tools/upx sync ../dist / --delete
 echo "---同步完毕---"
 
