@@ -1,0 +1,18 @@
+---
+import Pixel from './Pixel.astro'
+import Icon from './Icon.astro'
+const {items} = Astro.props
+---
+<ul class="rows">
+ {items.map(({url,title,category,date})=>
+  <li data-category={category}>
+   <a href={url}>
+    <Pixel category={category}/>
+    <span class="row-title">{title}</span>
+    <span class="tag">{category}</span>
+    <time datetime={date}>{date}</time>
+    <Icon name="arrow" size={16}/>
+   </a>
+  </li>
+ )}
+</ul>

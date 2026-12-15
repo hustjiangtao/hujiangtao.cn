@@ -1,0 +1,72 @@
+---
+import Layout from '../components/Layout.astro'
+import Rows from '../components/Rows.astro'
+import Pixel from '../components/Pixel.astro'
+import {posts,pages,categories} from '../lib/blog.js'
+const intro = pages['post/README']
+---
+<Layout active="Blog" title={intro.title}>
+ <div class="archive">
+  <div class="heading">
+   <h1><Pixel category="folder"/>全部文章 <small>{posts.length}</small></h1>
+   <details>
+    <summary>简介</summary>
+    <div class="about-blog" set:html={intro.html.replace('<h1>简介</h1>', '')}/>
+   </details>
+  </div>
+  <div class="filters" aria-label="按分类筛选">
+   {['全部',...categories].map((category,index)=>
+    <a href={index ? '?category='+category : '/post/'} data-filter={index ? category : ''} aria-current={index ? undefined : 'true'}>{category}</a>
+   )}
+  </div>
+  <Rows items={posts}/>
+ </div>
+</Layout>
+<script>
+ const filters = document.querySelectorAll<HTMLAnchorElement>('[data-filter]')
+ const rows = document.querySelectorAll<HTMLElement>('.rows li')
+ function filter() {
+   const category = new URLSearchParams(location.search).get('category')
+   const current = [...filters].find(el=>el.dataset.filter === category) || filters[0]
+   filters.forEach(el=>el.setAttribute('aria-current',String(el === current)))
+   let count = 0
+   for (const row of rows) {
+     row.hidden = !!current.dataset.filter && row.dataset.category!==current.dataset.filter
+     if (!row.hidden) count++
+   }
+   document.querySelector('h1 small')!.textContent = String(count)
+ }
+ for (const link of filters) {
+   link.onclick = e=>{
+     if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return
+     e.preventDefault()
+     history.pushState(null,'',link.href)
+     filter()
+   }
+ }
+ window.addEventListener('popstate',filter)
+ filter()
+ const intro = document.querySelector('details')!
+ document.addEventListener('click',e=>{ if(!intro.contains(e.target as Node)) intro.open=false })
+ document.addEventListener('keydown',e=>{ if(e.key==='Escape') intro.open=false })
+</script>
+<style>
+ .archive {margin:65px 0 80px}
+ h1 {display:flex;align-items:center;gap:13px;margin:0;font-size:32px}
+ small {font:500 18px var(--mono);color:var(--muted)}
+ details {position:relative}
+ summary {cursor:pointer;font-size:15px}
+ .about-blog {position:absolute;right:0;top:38px;background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:10px 25px;box-shadow:0 12px 46px #201d1117;width:min(295px,87vw);line-height:1.8;z-index:1}
+ .about-blog :global(ul) {padding-left:20px}
+ .about-blog :global(.contains-task-list) {list-style:none;padding:0}
+ .about-blog :global(h2) {font-size:18px}
+ .filters {display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 36px}
+ .filters a {padding:7px 13px;background:var(--hover);border-radius:6px;font-weight:550;font-size:15px}
+ .filters a:hover {background:var(--rule)}
+ .filters a[aria-current=true] {background:var(--yellow);color:#242320}
+ @media(max-width:740px) {
+  .archive {margin:40px 0}
+  h1 {font-size:25px}
+  .filters a {font-size:14px;padding:5px 10px}
+ }
+</style>

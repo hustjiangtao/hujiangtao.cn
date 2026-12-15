@@ -1,0 +1,59 @@
+---
+import '@fontsource-variable/space-grotesk'
+import '../styles/main.css'
+import config from '../../site.config.mjs'
+import Icon from './Icon.astro'
+const { title, description, active } = Astro.props
+const nav = [['Home','/'], ['Blog','/post/'], ['Gist','/gist/'], ['About','/about/'], ['Contact','/contact/']]
+const name = config.title
+const fullTitle = title ? title + ' · ' + name : name
+const intro = '规则之内，无不可走之路'
+---
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{fullTitle}</title>
+  <meta name="description" content={description || intro}/>
+  <meta name="theme-color" content="#faf9f4"/>
+  <meta property="og:title" content={fullTitle}/>
+  <meta property="og:description" content={description || intro}/>
+  <meta property="og:image" content={new URL('/bird.svg', Astro.site)}/>
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}/>
+  <link rel="icon" type="image/svg+xml" href="/bird.svg"/>
+  <link rel="manifest" href="/manifest.json"/>
+  <script is:inline>
+    try {
+      if (localStorage.theme === 'dark') document.documentElement.dataset.theme = 'dark'
+    } catch {}
+  </script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳至正文</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="/"><img width="40" height="35" src="/bird.svg" alt=""/>Jiangtao</a>
+      <nav id="nav" aria-label="主导航">
+        {nav.map(([label,href])=><a href={href} aria-current={active===label?'page':undefined}>{label}</a>)}
+      </nav>
+      <div class="actions">
+        <button id="search" aria-label="搜索文章" aria-haspopup="dialog"><Icon name="search"/><kbd>⌘ K</kbd></button>
+        <button id="theme" aria-label="切换深色模式"><Icon name="moon" size={21}/><Icon name="sun" size={22}/></button>
+        <button id="menu" aria-label="切换导航" aria-controls="nav" aria-expanded="false"><Icon name="menu"/><Icon name="close"/></button>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="wrap"><slot /></main>
+  <footer class="wrap">
+    <span>Copyright © {config.copyrightYears} {config.copyrightOwner}</span>
+    {config.icp && <a href="https://beian.miit.gov.cn/">{config.icp}</a>}
+    <a href="#top" aria-label="返回顶部"><Icon name="up"/></a>
+  </footer>
+  <dialog aria-label="搜索文章">
+    <div class="query"><Icon name="search"/><input type="search" placeholder="搜索标题、分类或正文…" aria-label="搜索标题、分类或正文" autofocus/><button aria-label="关闭搜索"><Icon name="close"/></button></div>
+    <div class="results" aria-live="polite"></div>
+  </dialog>
+  <script src="../lib/site.js"></script>
+</body>
+</html>

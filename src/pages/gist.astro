@@ -1,0 +1,16 @@
+---
+import Layout from '../components/Layout.astro'
+import Rows from '../components/Rows.astro'
+import {gists,pages} from '../lib/blog.js'
+---
+<Layout active="Gist" title="Gist">
+ <div set:html={pages['gist/README'].html}/>
+ <Rows items={gists}/>
+</Layout>
+<style>
+ div {margin:60px 0 40px;line-height:1.7}
+ div :global(h1) {font-size:40px;margin:0}
+ div :global(ul) {padding-left:22px}
+ div :global(code) {background:var(--hover);padding:2px 4px}
+ :global(.rows) {margin-bottom:80px}
+</style>

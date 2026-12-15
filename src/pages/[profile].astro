@@ -1,0 +1,30 @@
+---
+import Layout from '../components/Layout.astro'
+import Desk from '../components/Desk.astro'
+import {pages} from '../lib/blog.js'
+
+export function getStaticPaths() {
+  return ['about','contact'].map(profile=>({params:{profile}}))
+}
+const profile = Astro.params.profile
+const title = profile === 'about' ? 'About' : 'Contact'
+---
+<Layout active={title} title={title}>
+ <div class="profile">
+  <div set:html={pages[profile].html}/>
+  <Desk/>
+ </div>
+</Layout>
+<style>
+ .profile {margin:90px 0;display:grid;grid-template-columns:1fr 45%;align-items:center;gap:35px;line-height:1.7;font-size:18px}
+ .profile :global(h1) {font-size:42px;letter-spacing:-.04em;margin:0 0 28px}
+ .profile :global(dt) {font-weight:650;margin-top:22px}
+ .profile :global(dd) {margin:3px 0 0 30px}
+ .profile :global(a) {text-decoration:underline 2px var(--yellow);text-underline-offset:5px;overflow-wrap:anywhere}
+ .profile :global(a:hover) {color:var(--link)}
+ @media(max-width:740px) {
+  .profile {grid-template-columns:1fr;margin:50px 0;font-size:16px}
+  .profile :global(h1) {font-size:33px}
+  .profile :global(svg) {max-width:375px;justify-self:center}
+ }
+</style>

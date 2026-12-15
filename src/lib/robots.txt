@@ -11,4 +11,3 @@ Disallow: /zh/about*
 Disallow: /zh/contact*
 # Disallow: /post/*
 Disallow: /zh/post/*
-Sitemap: https://www.hujiangtao.cn/sitemap.xml

@@ -1,20 +1,28 @@
 {
-  "devDependencies": {
-    "@vuepress/plugin-back-to-top": "^1.0.0-rc.1",
-    "@vuepress/plugin-google-analytics": "^1.2.0",
-    "@vuepress/plugin-pwa": "^1.0.0-rc.1",
-    "markdown-it-deflist": "^2.0.3",
-    "markdown-it-task-lists": "^2.1.1",
-    "vuepress": "^1.2.0",
-    "vuepress-plugin-sitemap": "^2.3.1"
-  },
+  "name": "hujiangtao-blog",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "docs:dev": "vuepress dev docs",
-    "docs:build": "vuepress build docs",
-    "deploy": "./deploy_h5.sh"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "docs:dev": "astro dev",
+    "docs:build": "astro build --outDir docs/.vuepress/dist",
+    "deploy": "./deploy_h5.sh",
+    "test:e2e": "node tests/browser.mjs"
   },
   "dependencies": {
-    "npm": "^6.1.0",
-    "webpack": "^4.27.1"
+    "@fontsource-variable/space-grotesk": "^5.2.0",
+    "astro": "^7.5.1",
+    "highlight.js": "^11.11.1",
+    "markdown-it": "^14.1.1",
+    "markdown-it-container": "^4.0.0",
+    "markdown-it-deflist": "^3.0.0",
+    "markdown-it-emoji": "^3.0.0",
+    "markdown-it-task-lists": "^2.1.1",
+    "yaml": "^2.8.1"
+  },
+  "devDependencies": {
+    "playwright": "^1.60.0"
   }
 }

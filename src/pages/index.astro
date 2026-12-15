@@ -1,0 +1,47 @@
+---
+import Layout from '../components/Layout.astro'
+import Icon from '../components/Icon.astro'
+import Desk from '../components/Desk.astro'
+import Rows from '../components/Rows.astro'
+import Pixel from '../components/Pixel.astro'
+import {posts,pages} from '../lib/blog.js'
+import config from '../../site.config.mjs'
+const home = pages.README
+const characters = Array.from(config.title)
+const accent = characters.splice(-2).join('')
+---
+<Layout active="Home">
+  <section class="hero">
+    <div class="intro">
+      <h1>{characters.join('')}<span>{accent}</span></h1>
+      <p>规则之内，无不可走之路</p>
+      <a class="cta" href={home.actionLink}>{home.actionText}<Icon name="right" size={19}/></a>
+    </div>
+    <Desk/>
+  </section>
+  <section class="latest">
+    <div class="heading">
+      <h2><Pixel category="folder"/>最新文章</h2>
+      <a class="more" href="/post/">全部文章 <Icon name="right" size={17}/></a>
+    </div>
+    <Rows items={posts.slice(0,8)}/>
+  </section>
+</Layout>
+<style>
+ .hero {display:grid; grid-template-columns:1fr 48%;align-items:center;position:relative;padding:47px 0 57px}
+ .hero:before {content:'';position:absolute;inset:0 -4%;background:radial-gradient(var(--dots) .9px,transparent 1px) center/16px 16px;mask-image:radial-gradient(ellipse 36% 57% at 73% 50%,black 30%,transparent);pointer-events:none}
+ .hero :global(.scene) {position:relative}
+ .intro {padding-bottom:2px;position:relative}
+ h1 {overflow-wrap:anywhere;font-size:clamp(46px,5.45vw,76px);font-weight:750;letter-spacing:-.035em;line-height:1.2;margin:0}
+ h1 span {position:relative;white-space:nowrap}
+ h1 span:before {content:'';background:var(--yellow);position:absolute;bottom:5%;left:3%;right:-4%;height:16%;z-index:-1;transform:rotate(-2deg)}
+ .intro p {font-size:clamp(18px,1.65vw,22px);letter-spacing:.075em;color:var(--secondary);margin:19px 0 33px}
+ .latest {margin-bottom:80px}
+ @media(max-width:740px){
+  .hero {grid-template-columns:100%;text-align:center;padding:50px 0 38px;gap:29px}
+  .hero:before {mask-image:radial-gradient(ellipse 72% 34% at 50% 71%,black 30%,transparent)}
+  .hero :global(.scene){width:min(96%,385px);margin:auto}
+  h1 {font-size:clamp(40px,11vw,56px)}
+  .intro p {font-size:16px;margin:14px 0 22px}
+ }
+</style>

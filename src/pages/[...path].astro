@@ -1,0 +1,76 @@
+---
+import Layout from '../components/Layout.astro'
+import Icon from '../components/Icon.astro'
+import {articles,posts,gists,renderArticle} from '../lib/blog.js'
+import '../styles/article.css'
+export function getStaticPaths() {
+  return articles.map(item=>({params:{path:item.path}, props:{item}}))
+}
+const {item} = Astro.props
+const gist = item.section==='gist'
+const list = gist ? gists : posts
+const index = list.findIndex(a=>a.url===item.url)
+const {title,html,headings} = renderArticle(item)
+const back = gist ? '/gist/' : '/post/'
+---
+<Layout active={gist?'Gist':'Blog'} title={item.title} description={item.description}>
+  <div class="reading">
+    <article>
+      <a class="more" href={back}><Icon name="left" size={17}/>{gist?'Gist':'全部文章'}</a>
+      <h1>{title}</h1>
+      <div class="byline">
+        <a href={gist?back:back+'?category='+item.category}>{item.category}</a>
+        <time datetime={item.date}>{item.date}</time>
+        <span>{item.author || 'Jiangtao'}</span>
+      </div>
+      {headings.length>0 && <details class="mobile-toc"><summary>目录</summary>
+        {headings.map(({id,label,level})=><a href={'#'+id} class={level}>{label}</a>)}
+      </details>}
+      <div class="prose" set:html={html}/>
+      <div class="neighbors">
+        {[index-1,index+1].map((n,i)=>list[n]?
+          <a href={list[n].url}><small>{i?'下一篇 →':'← 上一篇'}</small>{list[n].title}</a>:<span/>)}
+      </div>
+    </article>
+    <aside class="toc">
+      {headings.length>0 && <>
+        <strong>目录</strong>
+        {headings.map(({id,label,level})=><a href={'#'+id} class={level}>{label}</a>)}
+      </>}
+      <a class="back" href="#top"><Icon name="up" size={15}/>返回顶部</a>
+    </aside>
+  </div>
+</Layout>
+<script>
+ const toc = document.querySelector('.toc')!
+ const links = Array.from(toc.querySelectorAll<HTMLAnchorElement>('a:not(.back)'))
+ const sections = links.map(link=>document.getElementById(decodeURIComponent(link.hash.slice(1)))!)
+ let active = -1
+ function updateToc(){
+   const current = sections.findLastIndex(section=>section?.getBoundingClientRect().top<=90)
+   if (active===current) return
+   links[active]?.removeAttribute('aria-current')
+   active = current
+   if(current<0) return
+   const link=links[active]
+   link.setAttribute('aria-current','location')
+   if (link.offsetTop<toc.scrollTop || link.offsetTop+link.offsetHeight>toc.scrollTop+toc.clientHeight)
+     toc.scrollTop=link.offsetTop-40
+ }
+ updateToc()
+ document.addEventListener('scroll',updateToc,{passive:true})
+ document.querySelectorAll('pre').forEach(pre=>{
+   const btn=document.createElement('button')
+   btn.textContent='复制'
+   btn.onclick=async()=>{
+     try {
+       await navigator.clipboard.writeText(pre.querySelector('code')!.textContent || '')
+       btn.textContent='已复制'
+     } catch {
+       btn.textContent='请手动复制'
+     }
+     setTimeout(()=>btn.textContent='复制',1800)
+   }
+   pre.append(btn)
+ })
+</script>
