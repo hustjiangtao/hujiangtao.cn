@@ -1,8 +1,10 @@
 // Check the production output without starting a network server.
+import config from '../src/lib/config.mjs'
 import { chromium } from 'playwright'
 import { readFile, access } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 
+const { outDir } = config
 const browser = await chromium.launch(process.env.CHROME ? { channel:'chrome' } : {})
 try {
   const page = await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'})
@@ -11,7 +13,7 @@ try {
   const local = 'http://localhost'
   const pathFor = url => {
     const path = decodeURIComponent(new URL(url,local).pathname)
-    return 'dist'+path+(path.endsWith('/')?'index.html':'')
+    return outDir+path+(path.endsWith('/')?'index.html':'')
   }
   page.on('pageerror',e=>issues.push(e.message))
   await page.route('**/*', async route=>{
@@ -28,7 +30,7 @@ try {
     if(overflow>1) issues.push(path+' overflow '+overflow)
     if(shot && process.env.SCREENSHOTS) await page.screenshot({path:'/tmp/hjt-'+shot+'.png'})
   }
-  const entries=JSON.parse(await readFile('dist/search.json','utf8'))
+  const entries=JSON.parse(await readFile(outDir+'/search.json','utf8'))
   const links=new Set()
   for (const {url} of entries) {
     await visit(url)

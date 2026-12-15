@@ -1,13 +1,13 @@
 ---
 import '@fontsource-variable/space-grotesk'
 import '../styles/main.css'
-import config from '../../site.config.mjs'
+import config from '../lib/config.mjs'
 import Icon from './Icon.astro'
 const { title, description, active } = Astro.props
 const nav = [['Home','/'], ['Blog','/post/'], ['Gist','/gist/'], ['About','/about/'], ['Contact','/contact/']]
 const name = config.title
 const fullTitle = title ? title + ' · ' + name : name
-const intro = '规则之内，无不可走之路'
+const intro = config.description
 ---
 <!DOCTYPE html>
 <html lang="zh-CN">

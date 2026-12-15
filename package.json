@@ -4,12 +4,14 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "node scripts/sites.mjs build",
     "preview": "astro preview",
     "docs:dev": "astro dev",
     "docs:build": "astro build --outDir docs/.vuepress/dist",
-    "deploy": "./deploy_h5.sh",
-    "test:e2e": "node tests/browser.mjs"
+    "deploy": "node scripts/sites.mjs deploy",
+    "test:e2e": "node tests/browser.mjs",
+    "sync": "node scripts/sites.mjs sync",
+    "test:sites": "node --test tests/sites.test.mjs"
   },
   "dependencies": {
     "@fontsource-variable/space-grotesk": "^5.2.0",

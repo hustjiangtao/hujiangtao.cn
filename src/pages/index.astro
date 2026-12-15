@@ -5,7 +5,7 @@ import Desk from '../components/Desk.astro'
 import Rows from '../components/Rows.astro'
 import Pixel from '../components/Pixel.astro'
 import {posts,pages} from '../lib/blog.js'
-import config from '../../site.config.mjs'
+import config from '../lib/config.mjs'
 const home = pages.README
 const characters = Array.from(config.title)
 const accent = characters.splice(-2).join('')
@@ -14,7 +14,7 @@ const accent = characters.splice(-2).join('')
   <section class="hero">
     <div class="intro">
       <h1>{characters.join('')}<span>{accent}</span></h1>
-      <p>规则之内，无不可走之路</p>
+      <p>{config.description}</p>
       <a class="cta" href={home.actionLink}>{home.actionText}<Icon name="right" size={19}/></a>
     </div>
     <Desk/>

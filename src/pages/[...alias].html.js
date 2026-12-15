@@ -1,4 +1,4 @@
-import config from '../../site.config.mjs'
+import config from '../lib/config.mjs'
 import { aliases } from '../lib/blog.js'
 
 export function getStaticPaths() {

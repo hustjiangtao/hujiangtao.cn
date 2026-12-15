@@ -1,4 +1,4 @@
-import config from '../../site.config.mjs'
+import config from './config.mjs'
 import { parse } from 'yaml'
 import MarkdownIt from 'markdown-it'
 import definitions from 'markdown-it-deflist'
