@@ -11,19 +11,19 @@ export default {
       title: '1037号菜鸟',
       domain: 'www.hujiangtao.cn',
       icp: '沪ICP备18023305号-1',
-      remote: '',
+      remote: 'cos:hujiangtao-cn-1253595750',
     },
     {
-      title: '站点二（待填写）',
-      domain: 'site-2.example.com',
-      icp: '', // 留空隐藏备案链接
-      remote: '',
+      title: '工作经验分享',
+      domain: 'www.webppx.com',
+      icp: '沪ICP备18023305号-2', // 留空隐藏备案链接
+      remote: 'cos:webppx-com-1253595750',
     },
     {
-      title: '站点三（待填写）',
-      domain: 'site-3.example.com',
-      icp: '',
-      remote: '',
+      title: 'AI开发',
+      domain: 'www.idev.fun',
+      icp: '沪ICP备18023305号-4',
+      remote: 'upyun:www-idev-fun',
     },
   ],
 }
